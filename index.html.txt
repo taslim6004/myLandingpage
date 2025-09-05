@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suits Commerce – Build a 7-Figure Dropshipping Empire</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a202c;
+        }
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        .gradient-bg-hero {
+            position: relative;
+            background: #0f172a; /* Fallback */
+            overflow: hidden;
+        }
+        .gradient-bg-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 10%, rgba(46, 126, 142, 0.3) 0%, transparent 70%);
+            animation: pulse-gradient 5s infinite cubic-bezier(0.4, 0, 0.6, 1);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .gradient-bg-cta {
+            background: linear-gradient(90deg, #1c454e 0%, #2a6873 100%);
+        }
+        .border-teal {
+            border-color: #2a6873;
+        }
+        .text-teal {
+            color: #2a6873;
+        }
+        
+        /* New Keyframe Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulse-gradient {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        @keyframes float-card {
+            0%, 100% { transform: translateY(0px) rotateX(0deg); }
+            50% { transform: translateY(-5px) rotateX(2deg); }
+        }
+
+        /* Initial state for animated sections */
+        .animated-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        /* The state when the section becomes visible */
+        .animated-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero section specific animations */
+        .hero-title {
+            animation: fadeInUp 1.2s ease-out forwards;
+        }
+        .hero-subtitle {
+            animation: fadeInUp 1.2s ease-out 0.4s forwards;
+        }
+        .hero-cta {
+            animation: scaleIn 0.8s ease-out 0.8s forwards;
+        }
+        
+        /* Card hover effect for problem/benefits sections */
+        .animated-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: float-card 6s ease-in-out infinite; /* Floating effect */
+        }
+        .animated-card:hover {
+            transform: translateY(-10px) scale(1.02) rotateX(5deg);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); /* Enhanced shadow */
+        }
+        
+        /* Footer/contact links hover effect */
+        .social-link:hover {
+            transform: scale(1.2);
+        }
+
+        /* Professional text styling */
+        .professional-text {
+            font-size: 1.1rem; /* Slightly larger font size */
+            line-height: 1.7; /* Improved line height for readability */
+            font-weight: 400; /* Regular font weight */
+            color: #d1d5db; /* Lighter text color */
+        }
+
+        /* Enhanced Contact Form Styles */
+        .contact-form-container {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.8));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(46, 126, 142, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+        .form-input {
+            background-color: rgba(15, 23, 42, 0.5);
+            border-color: rgba(46, 126, 142, 0.5);
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            box-shadow: 0 0 0 2px rgba(46, 126, 142, 0.8);
+            border-color: #2a6873;
+        }
+        .form-button {
+            background-color: #2a6873;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+  <!-- Hero Section with Emotional Hook -->
+  <div class="relative min-h-screen flex flex-col items-center justify-center p-6 gradient-bg-hero">
+    <div class="relative z-10 text-center max-w-5xl w-full mx-auto space-y-8">
+      <h1 class="text-4xl sm:text-6xl md:text-8xl font-extrabold tracking-tight leading-tight sm:leading-none text-white opacity-0 hero-title">
+        Stop Guessing. <br>Start <span class="text-teal-400">Mastering</span> Dropshipping.
+      </h1>
+      <p class="professional-text max-w-3xl mx-auto font-light text-gray-400 opacity-0 hero-subtitle">
+        Are you tired of endless tutorials and spending money with no results? <br>Your journey to a profitable 7-figure business starts with a <span class="font-semibold text-white">proven roadmap, not luck.</span>
+      </p>
+      <a href="https://whop.com/suits-commerce?a=muhammadabdurrahman6004" target="_blank"
+        class="inline-block bg-teal-600 text-white font-bold py-4 px-8 sm:px-12 rounded-full text-base sm:text-lg shadow-xl cta-button opacity-0 hero-cta">
+        🚀 Get Instant Access Now
+      </a>
+    </div>
+  </div>
+
+  <!-- Problem Section -->
+  <div class="py-20 px-6 bg-slate-800 animated-section">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-12">The Problems Holding You Back</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+        <div class="bg-slate-900 p-8 rounded-xl shadow-lg border-2 border-red-500 animated-card">
+          <h3 class="text-xl sm:text-2xl font-bold text-red-400 mb-4">Wasted Money on Ads 💸</h3>
+          <p class="professional-text">You're spending thousands on Facebook ads that don't convert, draining your bank account without a single sale.</p>
+        </div>
+        <div class="bg-slate-900 p-8 rounded-xl shadow-lg border-2 border-red-500 animated-card">
+          <h3 class="text-xl sm:text-2xl font-bold text-red-400 mb-4">The "Product Gamble" 🎲</h3>
+          <p class="professional-text">You're constantly searching for a "winning product" but don't have a reliable strategy, leaving you to guess and fail.</p>
+        </div>
+        <div class="bg-slate-900 p-8 rounded-xl shadow-lg border-2 border-red-500 animated-card">
+          <h3 class="text-xl sm:text-2xl font-bold text-red-400 mb-4">Information Overload 🤯</h3>
+          <p class="professional-text">YouTube, Reddit, gurus... you're drowning in random, outdated information, but you're no closer to a real solution.</p>
+        </div>
+        <div class="bg-slate-900 p-8 rounded-xl shadow-lg border-2 border-red-500 animated-card">
+          <h3 class="text-xl sm:text-2xl font-bold text-red-400 mb-4">Feeling Alone 😔</h3>
+          <p class="professional-text">You're on your own, with no expert guidance or community to help you navigate the inevitable challenges.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Benefits Section -->
+  <div class="py-20 px-6 bg-gray-900 animated-section">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-12">The Suits Commerce Solution</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Benefit 1 -->
+        <a href="#mastery-of-strategy" class="block animated-card">
+          <div class="bg-slate-800 p-8 rounded-xl shadow-lg hover:bg-slate-700">
+            <h3 class="text-xl sm:text-2xl font-bold text-teal-400 mb-4">Mastery of Strategy 🎯</h3>
+            <p class="professional-text text-gray-400">Learn step-by-step from real 7-figure sellers with 10+ hours of powerful video lessons.</p>
+          </div>
+        </a>
+        <!-- Benefit 2 -->
+        <a href="#exclusive-community" class="block animated-card">
+          <div class="bg-slate-800 p-8 rounded-xl shadow-lg hover:bg-slate-700">
+            <h3 class="text-xl sm:text-2xl font-bold text-teal-400 mb-4">Exclusive Community 🤝</h3>
+            <p class="professional-text text-gray-400">Join a thriving Discord community with over $50M in revenue to learn and grow.</p>
+          </div>
+        </a>
+        <!-- Benefit 3 -->
+        <a href="#proven-resources" class="block animated-card">
+          <div class="bg-slate-800 p-8 rounded-xl shadow-lg hover:bg-slate-700">
+            <h3 class="text-xl sm:text-2xl font-bold text-teal-400 mb-4">Proven Resources 🛠️</h3>
+            <p class="professional-text text-gray-400">Get access to proven ad templates, case studies, and high-converting landing pages.</p>
+          </div>
+        </a>
+        <!-- Benefit 4 -->
+        <a href="#direct-expert-support" class="block animated-card">
+          <div class="bg-slate-800 p-8 rounded-xl shadow-lg hover:bg-slate-700">
+            <h3 class="text-xl sm:text-2xl font-bold text-teal-400 mb-4">Direct Expert Support 🧠</h3>
+            <p class="professional-text text-gray-400">Receive ongoing mentorship and direct support to get your questions answered quickly.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- A Deeper Dive into the Solution Section -->
+  <div class="py-20 px-6 bg-slate-800 animated-section">
+    <div class="max-w-4xl mx-auto space-y-12">
+      <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-12">A Deeper Dive into Your Solution</h2>
+      
+      <!-- Mastery of Strategy -->
+      <div id="mastery-of-strategy" class="p-8 rounded-xl shadow-lg bg-slate-900 border-l-4 border-teal-500 animated-card">
+        <h3 class="text-2xl sm:text-3xl font-bold text-teal-400 mb-4">Mastery of Strategy 🎯</h3>
+        <p class="professional-text leading-relaxed">Tired of jumping from one unproven tactic to another? Our "Mastery of Strategy" section cuts through the noise. You’ll get step-by-step video tutorials and actionable blueprints from 7-figure sellers who have mastered the game. This isn’t just information—it’s a battle-tested roadmap designed to guide you from zero to a profitable business. Stop guessing and start following a proven plan.</p>
+      </div>
+      
+      <!-- Exclusive Community -->
+      <div id="exclusive-community" class="p-8 rounded-xl shadow-lg bg-slate-900 border-l-4 border-teal-500 animated-card">
+        <h3 class="text-2xl sm:text-3xl font-bold text-teal-400 mb-4">Exclusive Community 🤝</h3>
+        <p class="professional-text leading-relaxed">Building a business alone is hard. That’s why we created a private Discord community where every member is invested in helping each other succeed. This isn't just a chat group; it's a network of serious entrepreneurs who have collectively generated over $50M in revenue. Share ideas, get instant feedback, and celebrate wins with people who truly understand your journey.</p>
+      </div>
+      
+      <!-- Proven Resources -->
+      <div id="proven-resources" class="p-8 rounded-xl shadow-lg bg-slate-900 border-l-4 border-teal-500 animated-card">
+        <h3 class="text-2xl sm:text-3xl font-bold text-teal-400 mb-4">Proven Resources 🛠️</h3>
+        <p class="professional-text leading-relaxed">Imagine having a shortcut to success. Our "Proven Resources" section gives you exactly that. Get instant access to our battle-tested ad templates, real-life case study stores, and high-converting landing pages. We’ve already done the hard work of testing and optimizing, so you can focus on what matters most—scaling your business. No more trial and error, just results.</p>
+      </div>
+      
+      <!-- Direct Expert Support -->
+      <div id="direct-expert-support" class="p-8 rounded-xl shadow-lg bg-slate-900 border-l-4 border-teal-500 animated-card">
+        <h3 class="text-2xl sm:text-3xl font-bold text-teal-400 mb-4">Direct Expert Support 🧠</h3>
+        <p class="professional-text leading-relaxed">Questions will come up. Challenges will arise. But you'll never be alone. Our mentors are experienced, active sellers who are here to provide ongoing support and direct answers to your toughest questions. We believe in providing continuous mentorship, not just a one-time course. You’ll have a trusted partner every step of the way.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form Section with New Design -->
+  <div class="py-20 px-6 bg-gray-900 animated-section">
+    <div class="max-w-xl mx-auto text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-6">Contact Us</h2>
+      <p class="professional-text mb-8">
+        To get answers to your questions or to share your feedback, please provide your details below.
+      </p>
+      
+      <!-- Form Container -->
+      <div class="p-8 rounded-xl contact-form-container">
+        <!-- Form to submit data to Firestore -->
+        <form id="contactForm" class="space-y-6 text-left">
+          <div>
+            <label for="name" class="block text-gray-300 font-bold mb-2">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required
+                   class="w-full px-4 py-3 rounded-md form-input text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all duration-300">
+          </div>
+          <div>
+            <label for="email" class="block text-gray-300 font-bold mb-2">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required
+                   class="w-full px-4 py-3 rounded-md form-input text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all duration-300">
+          </div>
+          <div>
+            <label for="message" class="block text-gray-300 font-bold mb-2">Your Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message" required
+                      class="w-full px-4 py-3 rounded-md form-input text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all duration-300"></textarea>
+          </div>
+          <button type="submit"
+                  class="w-full text-white font-bold py-4 rounded-full text-lg form-button hover:bg-teal-700">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Updated Section for WhatsApp and Telegram icons -->
+      <div class="mt-8">
+        <p class="professional-text mb-4">Or message us directly:</p>
+        <div class="flex justify-center space-x-4">
+            <!-- WhatsApp Button with Original SVG icon -->
+            <a href="https://wa.me/8801328306004" target="_blank" class="w-16 h-16 rounded-full flex items-center justify-center shadow-lg transform transition duration-300 hover:scale-110 social-link bg-slate-800">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon" class="w-10 h-10 object-contain">
+            </a>
+
+            <!-- Telegram Button with Original SVG icon -->
+            <a href="https://t.me/abdurrahmantaslim6004" target="_blank" class="w-16 h-16 rounded-full flex items-center justify-center shadow-lg transform transition duration-300 hover:scale-110 social-link bg-slate-800">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg" alt="Telegram Icon" class="w-10 h-10 object-contain">
+            </a>
+        </div>
+      </div>
+      
+      <!-- Success and Error Message area -->
+      <div id="statusMessage" class="mt-8 text-center hidden">
+        <p class="professional-text font-bold text-green-400"></p>
+      </div>
+      
+      <!-- Display User ID for debugging -->
+      <div id="userIdDisplay" class="text-sm text-gray-500 mt-8"></div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="py-20 px-6 bg-gray-900 animated-section">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mb-12">What Our Students Say</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <div class="bg-slate-900 p-8 rounded-xl shadow-lg border-2 border-teal-500 animated-card">
+          <p class="professional-text italic mb-4">“This is literally the best program I've ever enrolled in. The course content is amazing and the community is next level. Worth every single penny.”</p>
+          <div class="mt-4 text-left">
+            <p class="text-sm text-gray-400"><strong>Jason Rosier</strong></p>
+          </div>
+        </div>
+        <div class="bg-slate-900 p-8 rounded-xl shadow-lg border-2 border-teal-500 animated-card">
+          <p class="professional-text italic mb-4">“They taught me branding and scaling like no one else. This community and the mentors' insights are priceless. 10/10 course & community.”</p>
+          <div class="mt-4 text-left">
+             <p class="text-sm text-gray-400"><strong>Huss</strong><br>Written May 13, 2024, 3 months after purchase</p>
+          </div>
+        </div>
+        
+        <!-- Updated Testimonials Added Below -->
+        <div class="bg-slate-900 p-8 rounded-xl shadow-lg border-2 border-teal-500 animated-card">
+            <p class="professional-text italic mb-4">"Very good content on every aspect of starting, running, and scaling an ecom store. Amazing value, would 100% recommend, worth the price."</p>
+            <div class="mt-4 text-left">
+              <p class="text-sm text-gray-400"><strong>Ethan</strong><br>Written May 13, 2024, 3 days after purchase</p>
+            </div>
+        </div>
+        <div class="bg-slate-900 p-8 rounded-xl shadow-lg border-2 border-teal-500 animated-card">
+            <p class="professional-text italic mb-4">"It may seem like a lot of money at first and there are a lot of gurus out there, but not many teach you how to ACTUALLY run a ecom store like these guys do."</p>
+            <div class="mt-4 text-left">
+              <p class="text-sm text-gray-400"><strong>Huss</strong><br>Written May 13, 2024, 3 months after purchase</p>
+            </div>
+        </div>
+        <div class="bg-slate-900 p-8 rounded-xl shadow-lg border-2 border-teal-500 animated-card">
+            <p class="professional-text italic mb-4">"The first membership i joined where they actually teach you in-depth strategies on scaling your business. The amount of value you get in just the video course is insane. And they're also super responsive in the discord whenever you need some help. If you're looking to take your dropshipping business to the next level and make a real long-term brand, this is by far one of the best discord out there."</p>
+            <div class="mt-4 text-left">
+              <p class="text-sm text-gray-400"><strong>Jason Rosier</strong></p>
+            </div>
+        </div>
+        <div class="bg-slate-900 p-8 rounded-xl shadow-lg border-2 border-teal-500 animated-card">
+            <p class="professional-text italic mb-4">"I've been part of The Suits Discord for a few weeks now, and let me tell you, this is hands down the best dropshipping course I've encountered. Unlike others that offer generic advice, The Suits sets itself apart with its focus on actionable strategies and real-world experience. Here's why: The Suits is run by Toby and Wolf, two experienced dropshippers who aren't just teachers - they're actively running stores themselves. They share actual live case studies, giving you a firsthand look at how they scale branded stores and manage seasonal product launches. This transparency is invaluable, especially for beginners who might feel lost in the dropshipping world. But The Suits isn't just for newbies! Even seasoned dropshippers looking to tap into branded companies will find immense value here. Toby and Wolf's expertise in scaling branded stores provides a unique perspective that can help you elevate your existing business. My experience? Initially, product selection was a hurdle. The Suits' training on niche research and identifying winning products completely changed things. Their in-depth strategies, coupled with real-world examples from Toby and Wolf's stores, made it easy to implement and see results. Whether you're a complete beginner or a seasoned dropshipper looking to expand, The Suits offers a winning combination - expert guidance from active dropshippers, a supportive community, and a focus on actionable strategies. It's honestly an investment that will pay off for anyone serious about building a successful dropshipping business. There is so much value in the course and videos, that the price on the course is just so low, definitely value for money."</p>
+            <div class="mt-4 text-left">
+              <p class="text-sm text-gray-400"><strong>Mohamed Farah</strong><br>Written May 13, 2024, 13 days after purchase</p>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final CTA -->
+  <div class="py-20 px-6 bg-slate-800 animated-section">
+    <div class="max-w-3xl mx-auto text-center space-y-6">
+      <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">Ready to Stop Guessing and Start <span class="text-teal-400">Growing?</span></h2>
+      <p class="professional-text">This is your final chance to access a system that has produced real-world results. Don't let this opportunity pass you by.</p>
+      <a href="https://whop.com/suits-commerce?a=muhammadabdurrahman6004" target="_blank"
+        class="inline-block gradient-bg-cta text-white font-bold py-5 px-12 sm:px-16 rounded-full text-lg sm:text-xl shadow-2xl hover:scale-105 transform transition duration-300">
+        Enroll Now & Claim Your Future
+      </a>
+    </div>
+  </div>
+  
+  <script type="module">
+    // Importing necessary Firebase modules.
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Setting up global variables for Firestore and Authentication.
+    let app, auth, db, userId;
+
+    // Initializing the Firebase app.
+    function initializeFirebase() {
+        try {
+            const firebaseConfig = JSON.parse(__firebase_config);
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+
+            // Displaying user ID
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    userId = user.uid;
+                    document.getElementById('userIdDisplay').textContent = `User ID: ${userId}`;
+                } else {
+                    document.getElementById('userIdDisplay').textContent = 'User ID: N/A';
+                }
+            });
+            return true;
+        } catch (e) {
+            console.error("Failed to initialize Firebase:", e);
+            return false;
+        }
+    }
+
+    // Authenticating the user
+    async function authenticateUser() {
+        try {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                await signInWithCustomToken(auth, __initial_auth_token);
+                console.log("Successfully logged in with custom token.");
+            } else {
+                await signInAnonymously(auth);
+                console.log("Successfully logged in anonymously.");
+            }
+        } catch (error) {
+            console.error("Authentication failed:", error);
+        }
+    }
+
+    // Function to handle form submission
+    async function handleFormSubmit(event) {
+        event.preventDefault();
+
+        const form = event.target;
+        const name = form.name.value;
+        const email = form.email.value;
+        const message = form.message.value;
+        const statusMessage = document.getElementById('statusMessage');
+        const statusText = statusMessage.querySelector('p');
+
+        if (!name || !email || !message) {
+            statusText.textContent = 'Please fill out all the fields.';
+            statusMessage.classList.remove('text-green-400');
+            statusMessage.classList.add('text-red-400', 'block');
+            return;
+        }
+
+        try {
+            // Adding data to Firestore
+            const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+            const collectionPath = `artifacts/${appId}/public/data/leads`;
+            
+            const docRef = await addDoc(collection(db, collectionPath), {
+                name: name,
+                email: email,
+                message: message,
+                timestamp: new Date()
+            });
+
+            console.log("Data successfully written, document ID:", docRef.id);
+            form.reset();
+            statusText.textContent = 'Your message has been submitted successfully!';
+            statusMessage.classList.remove('text-red-400');
+            statusMessage.classList.add('text-green-400', 'block');
+
+        } catch (e) {
+            console.error("Failed to write data to Firestore:", e);
+            statusText.textContent = 'Failed to submit message. Please try again.';
+            statusMessage.classList.remove('text-green-400');
+            statusMessage.classList.add('text-red-400', 'block');
+        }
+    }
+
+    // Intersection Observer for scroll animations
+    const sections = document.querySelectorAll('.animated-section');
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+
+    // Start after everything has loaded
+    window.onload = function() {
+        if (initializeFirebase()) {
+            authenticateUser().then(() => {
+                // Added form submission listener
+                document.getElementById('contactForm').addEventListener('submit', handleFormSubmit);
+            });
+        }
+    };
+  </script>
+
+</body>
+</html>
